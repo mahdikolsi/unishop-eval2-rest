@@ -1,0 +1,35 @@
+API : http://localhost:8080/UniShop/api
+--- Produits
+[32m[OK][0m  Sonde de santé                                            GET /health -> 200
+[32m[OK][0m  Lister le catalogue                                        GET /produits -> 200
+[32m[OK][0m  Rechercher par catégorie                                  GET /produits?q=Accessoires -> 200
+[32m[OK][0m  Détail d'un produit (UTF-8)                               GET /produits/1 -> 200
+[32m[OK][0m  Produit inexistant -> 404 JSON                             GET /produits/999 -> 404
+[32m[OK][0m  Route invalide -> 404 JSON                                 GET /produits/abc -> 404
+[32m[OK][0m  Disponibilité (3 unités)                                 GET /produits/1/disponibilite?quantite=3 -> 200
+[32m[OK][0m  Disponibilité (1000 unités)                              GET /produits/1/disponibilite?quantite=1000 -> 200
+[32m[OK][0m  Créer un produit -> 201                                   POST /produits -> 201
+[32m[OK][0m  Modifier le produit créé                                 PUT /produits/5 -> 200
+[32m[OK][0m  Produit invalide -> 400                                    POST /produits -> 400
+[32m[OK][0m  JSON malformé -> 400                                      POST /produits -> 400
+[32m[OK][0m  Méthode non autorisée -> 405                             DELETE /produits/1 -> 405
+--- Commandes
+[32m[OK][0m  Commande multi-lignes -> 201                               POST /commandes -> 201
+      total calculé : 2 x 49.90 + 69.00 = 168.80
+[32m[OK][0m  Stock décrémenté (40 -> 38)                             GET /produits/2 -> 200
+[32m[OK][0m  Détail de la commande                                     GET /commandes/1 -> 200
+[32m[OK][0m  Lister les commandes                                       GET /commandes -> 200
+[32m[OK][0m  Stock insuffisant -> 409                                   POST /commandes -> 409
+[32m[OK][0m  E-mail invalide -> 400                                     POST /commandes -> 400
+[32m[OK][0m  Produit inconnu -> 404                                     POST /commandes -> 404
+[32m[OK][0m  Valider la commande                                        PUT /commandes/1/statut -> 200
+[32m[OK][0m  Annuler la commande                                        PUT /commandes/1/statut -> 200
+[32m[OK][0m  Stock réintégré après annulation (38 -> 40)            GET /produits/2 -> 200
+[32m[OK][0m  Transition interdite -> 409                                PUT /commandes/1/statut -> 409
+[32m[OK][0m  Statut inconnu -> 400                                      PUT /commandes/1/statut -> 400
+--- Concurrence : 20 commandes simultanées d'1 unité sur un stock de 12
+      201 Created : 12   409 Conflict : 8
+[32m[OK][0m  Aucune survente : stock final = 0                          GET /produits/1 -> 200
+[32m[OK][0m  exactement 12 commandes acceptées et 8 refusées
+
+Résultat : 27 réussis, 0 échoués

@@ -1,0 +1,356 @@
+{
+  "info": {
+    "name": "UniShop v2 - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/UniShop/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lister produits",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rechercher",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits?q=Accessoires",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Accessoires"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Détail produit",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Disponibilité",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits/1/disponibilite?quantite=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits",
+            "1",
+            "disponibilite"
+          ],
+          "query": [
+            {
+              "key": "quantite",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Créer produit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Webcam HD\",\n  \"description\": \"Webcam 1080p\",\n  \"prix\": 89.9,\n  \"categorie\": \"Accessoires\",\n  \"stock\": 15\n}"
+        }
+      }
+    },
+    {
+      "name": "Modifier produit",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/produits/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produits",
+            "3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Clavier USB\",\n  \"description\": \"Clavier USB AZERTY\",\n  \"prix\": 69,\n  \"categorie\": \"Accessoires\",\n  \"stock\": 25\n}"
+        }
+      }
+    },
+    {
+      "name": "Passer commande",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client\": {\n    \"nom\": \"Amira Ben Salah\",\n    \"email\": \"amira@insat.tn\"\n  },\n  \"lignes\": [\n    {\n      \"produitId\": 2,\n      \"quantite\": 2\n    },\n    {\n      \"produitId\": 3,\n      \"quantite\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Lister commandes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Détail commande",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Valider commande",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes/1/statut",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes",
+            "1",
+            "statut"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"statut\": \"VALIDEE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Annuler commande",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes/1/statut",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes",
+            "1",
+            "statut"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"statut\": \"ANNULEE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Erreur : stock insuffisant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/commandes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "commandes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client\": {\n    \"nom\": \"Test\",\n    \"email\": \"t@insat.tn\"\n  },\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 999\n    }\n  ]\n}"
+        }
+      }
+    }
+  ]
+}

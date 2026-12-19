@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>UniShop - API REST</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ep{background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.m{display:inline-block;min-width:54px;text-align:center;border-radius:6px;color:#fff;font-weight:700;padding:2px 6px;margin-right:8px;font-size:.85rem}
+.GET{background:#2563eb}.POST{background:#16a34a}.PUT{background:#d97706}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px}
+textarea{width:100%;font-family:monospace;min-height:70px}
+pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;max-height:280px;font-size:.85rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
+</style></head><body>
+<header><a class="brand" href="produits">UniShop</a><nav><a href="produits">Catalogue</a><a href="api-docs.html">API REST</a></nav></header>
+<main>
+<h1>API REST UniShop v2</h1>
+<p>Base : <code id="base"></code> — format JSON, erreurs uniformes <code>{status, code, message, path, timestamp}</code>.</p>
+<div id="eps"></div>
+</main>
+<script>
+const base = location.pathname.replace(/\/[^/]*$/, '') + '/api';
+document.getElementById('base').textContent = location.origin + base;
+const eps = [
+  ['GET', '/produits', 'Lister les produits (filtre optionnel ?q=nom ou catégorie)', null, '/produits?q=Accessoires'],
+  ['GET', '/produits/{id}', 'Détail d\'un produit (404 PRODUIT inconnu)', null, '/produits/1'],
+  ['GET', '/produits/{id}/disponibilite?quantite=n', 'Vérifier la disponibilité du stock', null, '/produits/1/disponibilite?quantite=3'],
+  ['POST', '/produits', 'Créer un produit (201 + Location)', {nom:'Webcam HD',description:'Webcam 1080p',prix:89.9,categorie:'Accessoires',stock:15}, '/produits'],
+  ['PUT', '/produits/{id}', 'Modifier un produit', {nom:'Clavier USB',description:'Clavier USB AZERTY rétroéclairé',prix:75,categorie:'Accessoires',stock:25}, '/produits/3'],
+  ['GET', '/commandes', 'Lister les commandes', null, '/commandes'],
+  ['GET', '/commandes/{id}', 'Détail d\'une commande avec ses lignes', null, '/commandes/1'],
+  ['POST', '/commandes', 'Passer une commande multi-lignes (201 ; 409 STOCK_INSUFFISANT ; 400 VALIDATION)', {client:{nom:'Amira Ben Salah',email:'amira@insat.tn'},lignes:[{produitId:2,quantite:1},{produitId:3,quantite:1}]}, '/commandes'],
+  ['PUT', '/commandes/{id}/statut', 'Changer le statut : EN_ATTENTE→VALIDEE|ANNULEE, VALIDEE→EXPEDIEE|ANNULEE (ANNULEE réintègre le stock)', {statut:'VALIDEE'}, '/commandes/1/statut'],
+  ['GET', '/health', 'Sonde de disponibilité', null, '/health'],
+];
+const root = document.getElementById('eps');
+eps.forEach(([m, p, d, body, ex], i) => {
+  const div = document.createElement('div'); div.className = 'ep';
+  div.innerHTML = `<div><span class="m ${m}">${m}</span><code>${p}</code></div><p>${d}</p>
+    <div class="row"><input id="u${i}" value="${ex}"><button id="b${i}">Essayer</button></div>
+    ${body ? `<textarea id="t${i}">${JSON.stringify(body, null, 2)}</textarea>` : ''}<pre id="r${i}" hidden></pre>`;
+  root.appendChild(div);
+  div.querySelector('#b' + i).onclick = async () => {
+    const out = div.querySelector('#r' + i); out.hidden = false; out.textContent = '…';
+    const opt = { method: m, headers: { 'Accept': 'application/json' } };
+    if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = div.querySelector('#t' + i).value; }
+    const r = await fetch(base + div.querySelector('#u' + i).value, opt);
+    const txt = await r.text(); let pretty = txt;
+    try { pretty = JSON.stringify(JSON.parse(txt), null, 2); } catch (e) {}
+    out.textContent = `HTTP ${r.status} ${r.statusText}\n` + (r.headers.get('Location') ? `Location: ${r.headers.get('Location')}\n` : '') + '\n' + pretty;
+  };
+});
+</script>
+</body></html>
