@@ -58,4 +58,4 @@ Le pilote MySQL est maintenant embarqué dans le WAR.
 | Intégration | `tests/api-tests.sh` (curl, Tomcat + MySQL réels) | 26 scénarios + **20 commandes concurrentes sur un stock de 12 → 12 acceptées, 8 refusées, aucune survente** | 27/27 |
 | Manuel | `tests/UniShop-API.postman_collection.json`, `api-docs.html` | | |
 
-Preuves : `preuves/*.png` et `preuves/logs/`.
+Preuves : `preuves/*.jpg` (captures prises sur mon PC Windows, machine MAHDI) et `preuves/logs/`.
