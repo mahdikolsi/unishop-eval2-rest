@@ -1,5 +1,7 @@
 # Évaluation 2 — Refactoring de UniShop et API REST
 
+**Auteur :** Kolsi Mahdi — DS Architecture logicielle, application UniShop
+
 UniShop v2 : même application (mêmes pages, même base), réorganisée en **architecture en couches** et exposant ses
 fonctionnalités métier via une **API REST JSON** (Jakarta REST 3.1 / Jersey 3.1, Tomcat 11).
 
